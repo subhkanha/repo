@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Add Student{% endblock %}
+
+{% block content %}
+<div class="card auth-box">
+    <h2>Add Student</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="roll_no" placeholder="Roll No" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="course" placeholder="Course" required>
+        <button type="submit" class="btn">Add Student</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+### Get All Students
+GET http://127.0.0.1:8000/api/students/
+Accept: application/json
+Authorization: Basic admin_username admin_password
+
+###

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <h1>User Dashboard</h1>
+    <p>Logged in as: <strong>{{ user.username }}</strong></p>
+    <p>Your Role: <span style="color: blue;">{{ user.role|upper }}</span></p>
+    <a href="{% url 'logout' %}">Logout</a>
+
+    <hr>
+
+    {% if user.role == 'admin' %}
+        <h2>Admin Management Panel</h2>
+        <table border="1" width="100%">
+            <tr style="background-color: #f2f2f2;">
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.username }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.role }}</td>
+                <td>
+                    <a href="#">Edit</a> |
+                    <a href="#" style="color: red;">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <h2>My Profile Details</h2>
+        <div style="border: 1px solid #ccc; padding: 20px; width: 300px;">
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Account Type:</strong> Student</p>
+            <p><em>Note: You do not have permission to edit other users.</em></p>
+        </div>
+    {% endif %}
+
+</body>
+</html>
