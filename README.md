@@ -30,3 +30,28 @@
 4. User: Restricted to managing their own profile and basic read-only access to authorized public data.
 
 5. The logic is enforced using custom Django decorators or middleware that check the user.role attribute before allowing a view function to execute.
+### api endpoints 
+1. Authentication & User Management Endpoints
+User Login
+POST /api/login/
+Authenticates a user using the login_user function. Validates credentials and returns a session token if successful. Access: Public.
+
+2. List All Users
+GET /api/users/
+Returns a collection of all registered user profiles. Access: Admin Only.
+
+3. Create User
+POST /api/users/
+Handles the registration of a new account. Hashes the password using Werkzeug before saving to the database. Access: Admin or Open Registration.
+
+4. Retrieve User Detail
+GET /api/users/<id>/
+Fetches the specific profile data for the user matching the provided ID. Access: Resource Owner or Admin.
+
+5. Update User
+PUT / PATCH /api/users/<id>/
+Allows for full or partial updates to user fields (e.g., changing a role or email). Access: Resource Owner or Admin.
+
+6. Delete User
+DELETE /api/users/<id>/
+Permanently removes a user record from the system. Access: Admin Only.
